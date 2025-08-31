@@ -1,12 +1,6 @@
 import { ArrowRight, Store } from "lucide-react";
 import { Button } from "../ui/button";
 import Link from "next/link";
-import { PT_Sans_Caption } from "next/font/google";
-
-const ptSansCaption = PT_Sans_Caption({
-  subsets: ["latin"],
-  weight: "700",
-});
 
 export const CallToActionSection = () => {
   return (
@@ -17,9 +11,7 @@ export const CallToActionSection = () => {
             <Store className="text-cyan-100" />
           </div>
 
-          <h2
-            className={`${ptSansCaption.className} text-balance text-heading-xl text-gray-100`}
-          >
+          <h2 className="font-sans text-balance text-heading-xl text-gray-100">
             Crie uma loja online e inicie suas vendas ainda hoje
           </h2>
 

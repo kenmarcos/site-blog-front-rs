@@ -1,18 +1,10 @@
 import { HeartHandshake, PaintbrushVertical, Store } from "lucide-react";
-import { PT_Sans_Caption } from "next/font/google";
-
-const ptSansCaption = PT_Sans_Caption({
-  subsets: ["latin"],
-  weight: "700",
-});
 
 export const SupportSection = () => {
   return (
     <section className="pb-8 grid md:py-10 bg-gray-700">
       <div className="flex flex-col items-center gap-12 container">
-        <h2
-          className={`${ptSansCaption.className} text-balance text-center text-heading-xl text-gray-100`}
-        >
+        <h2 className="font-sans text-balance text-center text-heading-xl text-gray-100">
           Sua loja de afiliados, simples, do jeito que deveria ser
         </h2>
 
