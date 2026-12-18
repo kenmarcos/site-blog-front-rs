@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import { Header } from "./header";
 import { Footer } from "./footer";
 import { Inter, PT_Sans_Caption } from "next/font/google";
+import { CallToActionSection } from "@/templates/landing-page/sections";
 
 interface LayoutProps {
   children: ReactNode;
@@ -27,6 +28,7 @@ export const Layout = ({ children }: LayoutProps) => {
 
       <main className="flex-1 flex mt-10 flex-col mb-12">{children}</main>
 
+      <CallToActionSection />
       <Footer />
     </div>
   );
