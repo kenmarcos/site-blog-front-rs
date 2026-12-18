@@ -9,14 +9,14 @@ interface ActiveLinkProps extends LinkProps {
 
 export const ActiveLink = ({ children, href, ...rest }: ActiveLinkProps) => {
   const router = useRouter();
-  const isCurrentPath = router.asPath === href || router.asPath === rest.as;
+  const isCurrentPath = router.pathname === href;
 
   return (
     <Link
       href={href}
       className={cn(
         "text-action-sm transition-colors hover:text-blue-200",
-        isCurrentPath ? "text-blue-200" : "text-gray-100"
+        isCurrentPath ? "text-blue-200" : "text-gray-100",
       )}
       {...rest}
     >
