@@ -1,5 +1,7 @@
+import { BlogPageTemplate } from "@/templates/blog";
+
 const BlogPage = () => {
-  return <div>BlogPage</div>;
+  return <BlogPageTemplate />;
 };
 
 export default BlogPage;

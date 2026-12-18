@@ -2,7 +2,7 @@ import { ReactNode } from "react";
 import { Header } from "./header";
 import { Footer } from "./footer";
 import { Inter, PT_Sans_Caption } from "next/font/google";
-import { CallToActionSection } from "@/templates/landing-page/sections";
+import { CallToActionSection } from "@/templates/landing-page/components";
 
 interface LayoutProps {
   children: ReactNode;

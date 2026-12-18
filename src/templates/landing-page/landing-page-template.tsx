@@ -3,9 +3,9 @@ import {
   FeatureSection,
   HeroSection,
   SupportSection,
-} from "@/templates/landing-page/sections";
+} from "@/templates/landing-page/components";
 
-export const LandingPage = () => {
+export const LandingPageTemplate = () => {
   return (
     <article className="flex flex-col gap-10 md:gap-20">
       <HeroSection />
