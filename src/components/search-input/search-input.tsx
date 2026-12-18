@@ -5,13 +5,16 @@ import {
 } from "@/components/ui/input-group";
 import { cn } from "@/lib/utils";
 import { CircleXIcon, SearchIcon } from "lucide-react";
-import { useQueryState } from "nuqs";
+import { debounce, parseAsString, useQueryState } from "nuqs";
 import { ComponentProps } from "react";
 
 interface SearchInputProps extends ComponentProps<"input"> {}
 
 export const SearchInput = ({ className, ...props }: SearchInputProps) => {
-  const [query, setQuery] = useQueryState("q");
+  const [query, setQuery] = useQueryState(
+    "q",
+    parseAsString.withOptions({ limitUrlUpdates: debounce(300) }),
+  );
 
   return (
     <InputGroup className={cn("border-gray-400", className)}>
