@@ -9,7 +9,10 @@ interface ActiveLinkProps extends LinkProps {
 
 export const ActiveLink = ({ children, href, ...rest }: ActiveLinkProps) => {
   const router = useRouter();
-  const isCurrentPath = router.pathname === href;
+  const target = href.toString();
+
+  const isCurrentPath =
+    target === "/" ? router.pathname === "/" : router.pathname.includes(target);
 
   return (
     <Link
