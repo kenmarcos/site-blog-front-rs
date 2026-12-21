@@ -1,4 +1,5 @@
 import { SearchInput } from "@/components/search-input";
+import { PostCard } from "./components/post-card";
 
 export const BlogPageTemplate = () => {
   return (
@@ -16,6 +17,14 @@ export const BlogPageTemplate = () => {
 
         <SearchInput className="mt-6 sm:mt-0 sm:w-60" placeholder="Buscar..." />
       </header>
+
+      <div className="mt-6 sm:mt-14">
+        <PostCard
+          imageSrc="/assets/primeiro-post.png"
+          title="Transformando seu negócio em uma loja virtual"
+          description="Se você está buscando uma maneira simples e eficaz de vender seus produtos online, o Site.Set é a solução perfeita para você. Criar uma loja virtual de sucesso nunca foi tão fácil. Com nossa plataforma intuitiva, você pode criar um site profissional para sua loja em minutos, sem precisar de conhecimentos técnicos."
+        />
+      </div>
     </div>
   );
 };
