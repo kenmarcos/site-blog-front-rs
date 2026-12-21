@@ -1,11 +1,12 @@
 import Image from "next/image";
 import { PostAuthor } from "../post-author";
-import { Author } from "contentlayer/generated";
+import { Author, Post } from "contentlayer/generated";
 
 interface PostCardProps {
-  imageSrc: string;
-  title: string;
-  description: string;
+  imageSrc: Post["image"];
+  title: Post["title"];
+  description: Post["description"];
+  date: Post["date"];
   author: Author;
 }
 
