@@ -46,6 +46,7 @@ export const HeroSection = () => {
 
         <div className="relative h-[20rem] hidden md:h-full order-first md:order-last items-center justify-center md:flex">
           <Image
+            priority
             src="/hero-section.svg"
             alt="Ilustração com ícones de store, tag e sacola"
             width={200}

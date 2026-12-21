@@ -1,7 +1,22 @@
 import { SearchInput } from "@/components/search-input";
 import { PostCard } from "./components/post-card";
+import { useSearchParams } from "next/navigation";
+import { Post } from "contentlayer/generated";
 
-export const BlogPageTemplate = () => {
+interface BlogPageTemplateProps {
+  posts: Post[];
+}
+
+export const BlogPageTemplate = ({ posts }: BlogPageTemplateProps) => {
+  const params = useSearchParams();
+  const query = params.get("q");
+
+  const postsToShow = query
+    ? posts.filter((post) =>
+        post.title.toLowerCase().includes(query.toLowerCase()),
+      )
+    : posts;
+
   return (
     <div className="py-24 container">
       <header className="flex flex-col sm:flex-row sm:items-end sm:justify-between">
@@ -18,12 +33,16 @@ export const BlogPageTemplate = () => {
         <SearchInput className="mt-6 sm:mt-0 sm:w-60" placeholder="Buscar..." />
       </header>
 
-      <div className="mt-6 sm:mt-14">
-        <PostCard
-          imageSrc="/assets/primeiro-post.png"
-          title="Transformando seu negócio em uma loja virtual"
-          description="Se você está buscando uma maneira simples e eficaz de vender seus produtos online, o Site.Set é a solução perfeita para você. Criar uma loja virtual de sucesso nunca foi tão fácil. Com nossa plataforma intuitiva, você pode criar um site profissional para sua loja em minutos, sem precisar de conhecimentos técnicos."
-        />
+      <div className="mt-6 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
+        {postsToShow.map((post, index) => (
+          <PostCard
+            key={index}
+            imageSrc={post.image}
+            title={post.title}
+            description={post.description}
+            author={post.author}
+          />
+        ))}
       </div>
     </div>
   );
