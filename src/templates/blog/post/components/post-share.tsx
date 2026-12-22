@@ -1,15 +1,15 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { useShare } from "@/hooks/use-share";
 
 type PostShareProps = {
-  url: string;
   title: string;
   description: string;
 };
 
-export const PostShare = ({ url, title, description }: PostShareProps) => {
+export const PostShare = ({ title, description }: PostShareProps) => {
   const { shareButtons } = useShare({
-    url,
     title,
     text: description,
   });

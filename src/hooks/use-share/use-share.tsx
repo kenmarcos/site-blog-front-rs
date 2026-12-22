@@ -39,30 +39,23 @@ const SOCIAL_PROVIDERS = {
   },
 };
 
-type UseShareProps = ShareConfig & {
+type UseShareProps = Omit<ShareConfig, "url"> & {
   clipboardTimeout?: number;
 };
 
 export const useShare = ({
-  url,
   title,
   text,
   clipboardTimeout = 2000,
 }: UseShareProps) => {
   const { isCopied, handleCopy } = useClipboard({ timeout: clipboardTimeout });
 
-  const shareConfig = useMemo(
-    () => ({
-      url,
-      ...(title && { title }),
-      ...(text && { text }),
-    }),
-    [url, title, text],
-  );
 
   const share = useCallback(
     async (provider: SocialProvider) => {
       try {
+        const url = window.location.href;
+
         if (provider === "clipboard") {
           return await handleCopy(url);
         }
@@ -72,7 +65,11 @@ export const useShare = ({
           throw new Error(`Provider não suportado: ${provider}`);
         }
 
-        const shareUrl = providerConfig.shareUrl(shareConfig);
+        const shareUrl = providerConfig.shareUrl({
+          url,
+          ...(title && { title }),
+          ...(text && { text }),
+        });
         const shareWindow = window.open(
           shareUrl,
           "_blank",
@@ -85,7 +82,7 @@ export const useShare = ({
         return false;
       }
     },
-    [shareConfig, handleCopy, url],
+    [handleCopy, title, text],
   );
 
   const shareButtons = useMemo(
