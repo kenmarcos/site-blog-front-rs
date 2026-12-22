@@ -11,6 +11,8 @@ const buttonVariants = cva(
       variant: {
         primary: "bg-blue-200 text-white hover:bg-blue-300 rounded-full",
         secondary: "bg-gray-100 text-gray-800 hover:bg-blue-100 rounded-full",
+        outline:
+          "border border-gray-400 text-action-sm text-gray-200 hover:bg-blue-100 rounded-full",
       },
       size: {
         default: "h-10 px-4 py-2",
@@ -23,11 +25,12 @@ const buttonVariants = cva(
       variant: "primary",
       size: "default",
     },
-  }
+  },
 );
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+  extends
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
   asChild?: boolean;
 }
@@ -42,7 +45,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       />
     );
-  }
+  },
 );
 Button.displayName = "Button";
 
