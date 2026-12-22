@@ -1,6 +1,8 @@
+"use client";
+
 import { cn } from "@/lib/utils";
 import Link, { LinkProps } from "next/link";
-import { useRouter } from "next/router";
+import { usePathname } from "next/navigation";
 import React, { ReactNode } from "react";
 
 interface ActiveLinkProps extends LinkProps {
@@ -8,11 +10,11 @@ interface ActiveLinkProps extends LinkProps {
 }
 
 export const ActiveLink = ({ children, href, ...rest }: ActiveLinkProps) => {
-  const router = useRouter();
+  const pathname = usePathname();
   const target = href.toString();
 
   const isCurrentPath =
-    target === "/" ? router.pathname === "/" : router.pathname.includes(target);
+    target === "/" ? pathname === "/" : pathname!.includes(target);
 
   return (
     <Link

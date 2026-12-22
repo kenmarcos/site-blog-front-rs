@@ -1,3 +1,5 @@
+"use client";
+
 import { SearchInput } from "@/components/search-input";
 import { PostCard } from "./components/post-card";
 import { useSearchParams } from "next/navigation";

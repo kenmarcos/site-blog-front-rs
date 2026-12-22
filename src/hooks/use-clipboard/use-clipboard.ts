@@ -22,6 +22,7 @@ export const useClipboard = ({ timeout = 2000 }: UseClipboardProps) => {
     }
 
     setIsCopied(true);
+    return true;
   }, []);
 
   useEffect(() => {

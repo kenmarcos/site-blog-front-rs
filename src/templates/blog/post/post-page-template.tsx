@@ -19,8 +19,6 @@ interface PostPageTemplateProps {
 }
 
 export const PostPageTemplate = ({ post }: PostPageTemplateProps) => {
-  const postUrl = typeof window !== "undefined" ? window.location.href : "";
-
   return (
     <div className="py-24 container">
       <header className="flex items-center">
@@ -44,7 +42,6 @@ export const PostPageTemplate = ({ post }: PostPageTemplateProps) => {
 
         <div className="flex-1 md:hidden">
           <PostShare
-            url={postUrl}
             title={post.title}
             description={post.description}
           />
@@ -84,7 +81,6 @@ export const PostPageTemplate = ({ post }: PostPageTemplateProps) => {
 
         <aside className="hidden md:block md:w-60 md:ml-6">
           <PostShare
-            url={postUrl}
             title={post.title}
             description={post.description}
           />
